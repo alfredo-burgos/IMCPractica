@@ -12,6 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Locale;
+
 public class MainActivity extends AppCompatActivity {
     public Button ObetnerIMC;
     public EditText peso, altura;
@@ -27,28 +29,28 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-            ObetnerIMC=(Button) findViewById(R.id.bttn_resultado);
-            peso=(EditText) findViewById(R.id.et_peso);
-            altura=(EditText) findViewById(R.id.et_altura);
-            MensajeIMC=(TextView) findViewById(R.id.tv_imc);
-            CategoriaIMC=(TextView) findViewById(R.id.tv_categoria);
+        ObetnerIMC=(Button) findViewById(R.id.bttn_resultado);
+        peso=(EditText) findViewById(R.id.et_peso);
+        altura=(EditText) findViewById(R.id.et_altura);
+        MensajeIMC=(TextView) findViewById(R.id.tv_imc);
+        CategoriaIMC=(TextView) findViewById(R.id.tv_categoria);
 
-            ObetnerIMC.setOnClickListener(v -> imc());
-        }
-        public void imc(){
-            String Kg = peso.getText().toString();
-            String Altura = altura.getText().toString();
+        ObetnerIMC.setOnClickListener(v -> imc());
+    }
+    public void imc(){
+        String Kg = peso.getText().toString();
+        String cm = altura.getText().toString();
 
-            double kilitos, centimetros;
-            kilitos = Double.parseDouble(Kg);
-            centimetros = Double.parseDouble(Altura);
+        double kilitos, centimetros;
+        kilitos = Double.parseDouble(Kg);
+        centimetros = Double.parseDouble(cm);
 
-            double IMC = IMCoptenido(kilitos, centimetros);
-            String IMClasificacion = categorias(IMC);
-            MensajeIMC.setText(String.format("Tu IMC es: %.2f", IMC));
-            CategoriaIMC.setText(String.format("Tu categoria es: " + IMClasificacion));
-        }
+        double IMC = IMCoptenido(kilitos, centimetros);
+        String IMClasificacion = categorias(IMC);
 
+        MensajeIMC.setText(String.format(Locale.getDefault(),"Tu IMC es: %.2f", IMC));
+        CategoriaIMC.setText(String.format("Tu categoria es: " + IMClasificacion));
+    }
         public double IMCoptenido(double kilitos, double centimetros){
             return kilitos / (centimetros * centimetros);
         }
