@@ -41,18 +41,20 @@ public class MainActivity extends AppCompatActivity {
         String Kg = peso.getText().toString();
         String cm = altura.getText().toString();
 
-        double kilitos, centimetros;
+        double kilitos, centimetros, metros;
         kilitos = Double.parseDouble(Kg);
         centimetros = Double.parseDouble(cm);
 
-        double IMC = IMCoptenido(kilitos, centimetros);
+        metros = centimetros / 100;
+
+        double IMC = IMCoptenido(kilitos, metros);
         String IMClasificacion = categorias(IMC);
 
         MensajeIMC.setText(String.format(Locale.getDefault(),"Tu IMC es: %.2f", IMC));
         CategoriaIMC.setText(String.format("Tu categoria es: " + IMClasificacion));
     }
-        public double IMCoptenido(double kilitos, double centimetros){
-            return kilitos / (centimetros * centimetros);
+        public double IMCoptenido(double kilitos, double metros){
+            return kilitos / (metros * metros);
         }
 
         public String categorias(double IMC){
