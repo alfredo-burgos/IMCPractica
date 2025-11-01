@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">IMCPractica</string>
+    <string name="ET_Altura">Ingrese su altura</string>
+    <string name="ET_Peso">Ingrese su peso</string>
+    <string name="BT_datos">Calcular</string>
+    <string name="TV_imc">Tu imc es:</string>
+    <string name="TV_categoria">Tu categoria es:</string>
+</resources>
